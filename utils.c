@@ -5,7 +5,7 @@
     | Disciplina: Teoria de Linguagens e Compiladores
     | Professor : Luiz Eduardo da Silva
     | Aluno     : Petrônio Dias de Carvalho Júnior
-    | Data      : 15/11/2026
+    | Data      : 25/11/2026
 +-------------------------------------------------------------------------------------------*/
 
 

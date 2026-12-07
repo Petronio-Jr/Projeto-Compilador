@@ -5,7 +5,7 @@
     | Disciplina: Teoria de Linguagens e Compiladores
     | Professor : Luiz Eduardo da Silva
     | Aluno     : Petrônio Dias de Carvalho Júnior
-    | Data      : 15/11/2026
+    | Data      : 25/11/2026
 +-------------------------------------------------------------------------------------------*/
 
 %{
@@ -324,13 +324,10 @@ atribuicao
     ;
 
 retorne
-    : T_RETORNE
+    : T_RETORNE expressao
         {
             if(!dentro_funcao)
                 yyerror("Comando RETORNE fora de função");
-        }
-      expressao
-        {
             int t = desempilha('t');
             tem_retorno = 1;
             if(t != tipo_retorno_funcao)

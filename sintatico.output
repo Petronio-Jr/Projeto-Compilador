@@ -74,39 +74,37 @@ Grammar
 
    43 atribuicao: T_IDENTIF $@10 T_ATRIB expressao
 
-   44 $@11: ε
+   44 retorne: T_RETORNE expressao
 
-   45 retorne: T_RETORNE $@11 expressao
+   45 expressao: expressao T_VEZES expressao
+   46          | expressao T_DIV expressao
+   47          | expressao T_MAIS expressao
+   48          | expressao T_MENOS expressao
+   49          | expressao T_MAIOR expressao
+   50          | expressao T_MENOR expressao
+   51          | expressao T_IGUAL expressao
+   52          | expressao T_E expressao
+   53          | expressao T_OU expressao
+   54          | termo
 
-   46 expressao: expressao T_VEZES expressao
-   47          | expressao T_DIV expressao
-   48          | expressao T_MAIS expressao
-   49          | expressao T_MENOS expressao
-   50          | expressao T_MAIOR expressao
-   51          | expressao T_MENOR expressao
-   52          | expressao T_IGUAL expressao
-   53          | expressao T_E expressao
-   54          | expressao T_OU expressao
-   55          | termo
+   55 termo: T_IDENTIF
+   56      | T_NUMERO
+   57      | T_V
+   58      | T_F
+   59      | T_NAO termo
 
-   56 termo: T_IDENTIF
-   57      | T_NUMERO
-   58      | T_V
-   59      | T_F
-   60      | T_NAO termo
+   60 $@11: ε
 
-   61 $@12: ε
+   61 termo: T_FUNC $@11 T_ABRE lista_argumentos T_FECHA
+   62      | T_ABRE expressao T_FECHA
 
-   62 termo: T_FUNC $@12 T_ABRE lista_argumentos T_FECHA
-   63      | T_ABRE expressao T_FECHA
+   63 lista_argumentos: ε
+   64                 | argumentos
 
-   64 lista_argumentos: ε
-   65                 | argumentos
+   65 argumentos: argumentos argumento
+   66           | argumento
 
-   66 argumentos: argumentos argumento
-   67           | argumento
-
-   68 argumento: expressao
+   67 argumento: expressao
 
 
 Terminals, with rules where they appear
@@ -116,7 +114,7 @@ Terminals, with rules where they appear
     T_PROG (258) 4
     T_INICIO (259) 3 14
     T_FIM (260) 3
-    T_IDENTIF (261) 4 19 24 25 34 43 56
+    T_IDENTIF (261) 4 19 24 25 34 43 55
     T_LEIA (262) 34
     T_ESCREVA (263) 35
     T_ENQTO (264) 38
@@ -127,27 +125,27 @@ Terminals, with rules where they appear
     T_SENAO (269) 41
     T_FIMSE (270) 41
     T_ATRIB (271) 43
-    T_VEZES (272) 46
-    T_DIV (273) 47
-    T_MAIS (274) 48
-    T_MENOS (275) 49
-    T_MAIOR (276) 50
-    T_MENOR (277) 51
-    T_IGUAL (278) 52
-    T_E (279) 53
-    T_OU (280) 54
-    T_V (281) 58
-    T_F (282) 59
-    T_NUMERO (283) 57
-    T_NAO (284) 60
-    T_ABRE (285) 14 62 63
-    T_FECHA (286) 14 62 63
+    T_VEZES (272) 45
+    T_DIV (273) 46
+    T_MAIS (274) 47
+    T_MENOS (275) 48
+    T_MAIOR (276) 49
+    T_MENOR (277) 50
+    T_IGUAL (278) 51
+    T_E (279) 52
+    T_OU (280) 53
+    T_V (281) 57
+    T_F (282) 58
+    T_NUMERO (283) 56
+    T_NAO (284) 59
+    T_ABRE (285) 14 61 62
+    T_FECHA (286) 14 61 62
     T_LOGICO (287) 22
     T_INTEIRO (288) 23
-    T_RETORNE (289) 45
+    T_RETORNE (289) 44
     T_FN (290) 14
     T_FIMFN (291) 14
-    T_FUNC (292) 14 62
+    T_FUNC (292) 14 61
 
 
 Nonterminals, with rules where they appear
@@ -242,29 +240,26 @@ Nonterminals, with rules where they appear
         on left: 42
         on right: 43
     retorne (68)
-        on left: 45
-        on right: 33
-    $@11 (69)
         on left: 44
-        on right: 45
-    expressao (70)
-        on left: 46 47 48 49 50 51 52 53 54 55
-        on right: 35 38 41 43 45 46 47 48 49 50 51 52 53 54 63 68
-    termo (71)
-        on left: 56 57 58 59 60 62 63
-        on right: 55 60
-    $@12 (72)
-        on left: 61
-        on right: 62
-    lista_argumentos (73)
-        on left: 64 65
-        on right: 62
-    argumentos (74)
-        on left: 66 67
+        on right: 33
+    expressao (69)
+        on left: 45 46 47 48 49 50 51 52 53 54
+        on right: 35 38 41 43 44 45 46 47 48 49 50 51 52 53 62 67
+    termo (70)
+        on left: 55 56 57 58 59 61 62
+        on right: 54 59
+    $@11 (71)
+        on left: 60
+        on right: 61
+    lista_argumentos (72)
+        on left: 63 64
+        on right: 61
+    argumentos (73)
+        on left: 65 66
+        on right: 64 65
+    argumento (74)
+        on left: 67
         on right: 65 66
-    argumento (75)
-        on left: 68
-        on right: 66 67
 
 
 State 0
@@ -559,11 +554,18 @@ State 29
 
 State 30
 
-   45 retorne: T_RETORNE • $@11 expressao
+   44 retorne: T_RETORNE • expressao
 
-    $default  reduce using rule 44 ($@11)
+    T_IDENTIF  shift, and go to state 42
+    T_V        shift, and go to state 43
+    T_F        shift, and go to state 44
+    T_NUMERO   shift, and go to state 45
+    T_NAO      shift, and go to state 46
+    T_ABRE     shift, and go to state 47
+    T_FUNC     shift, and go to state 48
 
-    $@11  go to state 53
+    expressao  go to state 53
+    termo      go to state 50
 
 
 State 31
@@ -661,35 +663,35 @@ State 41
 
 State 42
 
-   56 termo: T_IDENTIF •
+   55 termo: T_IDENTIF •
 
-    $default  reduce using rule 56 (termo)
+    $default  reduce using rule 55 (termo)
 
 
 State 43
 
-   58 termo: T_V •
-
-    $default  reduce using rule 58 (termo)
-
-
-State 44
-
-   59 termo: T_F •
-
-    $default  reduce using rule 59 (termo)
-
-
-State 45
-
-   57 termo: T_NUMERO •
+   57 termo: T_V •
 
     $default  reduce using rule 57 (termo)
 
 
+State 44
+
+   58 termo: T_F •
+
+    $default  reduce using rule 58 (termo)
+
+
+State 45
+
+   56 termo: T_NUMERO •
+
+    $default  reduce using rule 56 (termo)
+
+
 State 46
 
-   60 termo: T_NAO • termo
+   59 termo: T_NAO • termo
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -704,7 +706,7 @@ State 46
 
 State 47
 
-   63 termo: T_ABRE • expressao T_FECHA
+   62 termo: T_ABRE • expressao T_FECHA
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -720,25 +722,25 @@ State 47
 
 State 48
 
-   62 termo: T_FUNC • $@12 T_ABRE lista_argumentos T_FECHA
+   61 termo: T_FUNC • $@11 T_ABRE lista_argumentos T_FECHA
 
-    $default  reduce using rule 61 ($@12)
+    $default  reduce using rule 60 ($@11)
 
-    $@12  go to state 60
+    $@11  go to state 60
 
 
 State 49
 
    35 escrita: T_ESCREVA expressao •
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -755,9 +757,9 @@ State 49
 
 State 50
 
-   55 expressao: termo •
+   54 expressao: termo •
 
-    $default  reduce using rule 55 (expressao)
+    $default  reduce using rule 54 (expressao)
 
 
 State 51
@@ -779,15 +781,15 @@ State 51
 State 52
 
    41 selecao: T_SE expressao • T_ENTAO $@8 lista_comandos T_SENAO $@9 lista_comandos T_FIMSE
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     T_ENTAO  shift, and go to state 71
     T_VEZES  shift, and go to state 61
@@ -803,18 +805,28 @@ State 52
 
 State 53
 
-   45 retorne: T_RETORNE $@11 • expressao
+   44 retorne: T_RETORNE expressao •
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
-    T_IDENTIF  shift, and go to state 42
-    T_V        shift, and go to state 43
-    T_F        shift, and go to state 44
-    T_NUMERO   shift, and go to state 45
-    T_NAO      shift, and go to state 46
-    T_ABRE     shift, and go to state 47
-    T_FUNC     shift, and go to state 48
+    T_VEZES  shift, and go to state 61
+    T_DIV    shift, and go to state 62
+    T_MAIS   shift, and go to state 63
+    T_MENOS  shift, and go to state 64
+    T_MAIOR  shift, and go to state 65
+    T_MENOR  shift, and go to state 66
+    T_IGUAL  shift, and go to state 67
+    T_E      shift, and go to state 68
+    T_OU     shift, and go to state 69
 
-    expressao  go to state 72
-    termo      go to state 50
+    $default  reduce using rule 44 (retorne)
 
 
 State 54
@@ -840,10 +852,10 @@ State 56
 
     $default  reduce using rule 15 (lista_parametros)
 
-    lista_parametros  go to state 73
-    parametros        go to state 74
-    parametro         go to state 75
-    tipo              go to state 76
+    lista_parametros  go to state 72
+    parametros        go to state 73
+    parametro         go to state 74
+    tipo              go to state 75
 
 
 State 57
@@ -858,29 +870,29 @@ State 57
     T_ABRE     shift, and go to state 47
     T_FUNC     shift, and go to state 48
 
-    expressao  go to state 77
+    expressao  go to state 76
     termo      go to state 50
 
 
 State 58
 
-   60 termo: T_NAO termo •
+   59 termo: T_NAO termo •
 
-    $default  reduce using rule 60 (termo)
+    $default  reduce using rule 59 (termo)
 
 
 State 59
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
-   63 termo: T_ABRE expressao • T_FECHA
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
+   62 termo: T_ABRE expressao • T_FECHA
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -891,19 +903,35 @@ State 59
     T_IGUAL  shift, and go to state 67
     T_E      shift, and go to state 68
     T_OU     shift, and go to state 69
-    T_FECHA  shift, and go to state 78
+    T_FECHA  shift, and go to state 77
 
 
 State 60
 
-   62 termo: T_FUNC $@12 • T_ABRE lista_argumentos T_FECHA
+   61 termo: T_FUNC $@11 • T_ABRE lista_argumentos T_FECHA
 
-    T_ABRE  shift, and go to state 79
+    T_ABRE  shift, and go to state 78
 
 
 State 61
 
-   46 expressao: expressao T_VEZES • expressao
+   45 expressao: expressao T_VEZES • expressao
+
+    T_IDENTIF  shift, and go to state 42
+    T_V        shift, and go to state 43
+    T_F        shift, and go to state 44
+    T_NUMERO   shift, and go to state 45
+    T_NAO      shift, and go to state 46
+    T_ABRE     shift, and go to state 47
+    T_FUNC     shift, and go to state 48
+
+    expressao  go to state 79
+    termo      go to state 50
+
+
+State 62
+
+   46 expressao: expressao T_DIV • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -917,9 +945,9 @@ State 61
     termo      go to state 50
 
 
-State 62
+State 63
 
-   47 expressao: expressao T_DIV • expressao
+   47 expressao: expressao T_MAIS • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -933,9 +961,9 @@ State 62
     termo      go to state 50
 
 
-State 63
+State 64
 
-   48 expressao: expressao T_MAIS • expressao
+   48 expressao: expressao T_MENOS • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -949,9 +977,9 @@ State 63
     termo      go to state 50
 
 
-State 64
+State 65
 
-   49 expressao: expressao T_MENOS • expressao
+   49 expressao: expressao T_MAIOR • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -965,9 +993,9 @@ State 64
     termo      go to state 50
 
 
-State 65
+State 66
 
-   50 expressao: expressao T_MAIOR • expressao
+   50 expressao: expressao T_MENOR • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -981,9 +1009,9 @@ State 65
     termo      go to state 50
 
 
-State 66
+State 67
 
-   51 expressao: expressao T_MENOR • expressao
+   51 expressao: expressao T_IGUAL • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -997,9 +1025,9 @@ State 66
     termo      go to state 50
 
 
-State 67
+State 68
 
-   52 expressao: expressao T_IGUAL • expressao
+   52 expressao: expressao T_E • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -1013,9 +1041,9 @@ State 67
     termo      go to state 50
 
 
-State 68
+State 69
 
-   53 expressao: expressao T_E • expressao
+   53 expressao: expressao T_OU • expressao
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -1029,36 +1057,20 @@ State 68
     termo      go to state 50
 
 
-State 69
-
-   54 expressao: expressao T_OU • expressao
-
-    T_IDENTIF  shift, and go to state 42
-    T_V        shift, and go to state 43
-    T_F        shift, and go to state 44
-    T_NUMERO   shift, and go to state 45
-    T_NAO      shift, and go to state 46
-    T_ABRE     shift, and go to state 47
-    T_FUNC     shift, and go to state 48
-
-    expressao  go to state 88
-    termo      go to state 50
-
-
 State 70
 
    38 repeticao: T_ENQTO $@6 expressao • T_FACA $@7 lista_comandos T_FIMENQTO
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
-    T_FACA   shift, and go to state 89
+    T_FACA   shift, and go to state 88
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
     T_MAIS   shift, and go to state 63
@@ -1076,43 +1088,17 @@ State 71
 
     $default  reduce using rule 39 ($@8)
 
-    $@8  go to state 90
+    $@8  go to state 89
 
 
 State 72
 
-   45 retorne: T_RETORNE $@11 expressao •
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros • T_FECHA $@4 variaveis $@5 T_INICIO lista_comandos T_FIMFN
 
-    T_VEZES  shift, and go to state 61
-    T_DIV    shift, and go to state 62
-    T_MAIS   shift, and go to state 63
-    T_MENOS  shift, and go to state 64
-    T_MAIOR  shift, and go to state 65
-    T_MENOR  shift, and go to state 66
-    T_IGUAL  shift, and go to state 67
-    T_E      shift, and go to state 68
-    T_OU     shift, and go to state 69
-
-    $default  reduce using rule 45 (retorne)
+    T_FECHA  shift, and go to state 90
 
 
 State 73
-
-   14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros • T_FECHA $@4 variaveis $@5 T_INICIO lista_comandos T_FIMFN
-
-    T_FECHA  shift, and go to state 91
-
-
-State 74
 
    16 lista_parametros: parametros •
    17 parametros: parametros • parametro
@@ -1122,36 +1108,36 @@ State 74
 
     $default  reduce using rule 16 (lista_parametros)
 
-    parametro  go to state 92
-    tipo       go to state 76
+    parametro  go to state 91
+    tipo       go to state 75
 
 
-State 75
+State 74
 
    18 parametros: parametro •
 
     $default  reduce using rule 18 (parametros)
 
 
-State 76
+State 75
 
    19 parametro: tipo • T_IDENTIF
 
-    T_IDENTIF  shift, and go to state 93
+    T_IDENTIF  shift, and go to state 92
 
 
-State 77
+State 76
 
    43 atribuicao: T_IDENTIF $@10 T_ATRIB expressao •
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -1166,16 +1152,16 @@ State 77
     $default  reduce using rule 43 (atribuicao)
 
 
+State 77
+
+   62 termo: T_ABRE expressao T_FECHA •
+
+    $default  reduce using rule 62 (termo)
+
+
 State 78
 
-   63 termo: T_ABRE expressao T_FECHA •
-
-    $default  reduce using rule 63 (termo)
-
-
-State 79
-
-   62 termo: T_FUNC $@12 T_ABRE • lista_argumentos T_FECHA
+   61 termo: T_FUNC $@11 T_ABRE • lista_argumentos T_FECHA
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -1185,59 +1171,78 @@ State 79
     T_ABRE     shift, and go to state 47
     T_FUNC     shift, and go to state 48
 
-    $default  reduce using rule 64 (lista_argumentos)
+    $default  reduce using rule 63 (lista_argumentos)
 
-    expressao         go to state 94
+    expressao         go to state 93
     termo             go to state 50
-    lista_argumentos  go to state 95
-    argumentos        go to state 96
-    argumento         go to state 97
+    lista_argumentos  go to state 94
+    argumentos        go to state 95
+    argumento         go to state 96
+
+
+State 79
+
+   45 expressao: expressao • T_VEZES expressao
+   45          | expressao T_VEZES expressao •
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
+
+    $default  reduce using rule 45 (expressao)
 
 
 State 80
 
-   46 expressao: expressao • T_VEZES expressao
-   46          | expressao T_VEZES expressao •
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   46          | expressao T_DIV expressao •
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     $default  reduce using rule 46 (expressao)
 
 
 State 81
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   47          | expressao T_DIV expressao •
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   47          | expressao T_MAIS expressao •
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
+
+    T_VEZES  shift, and go to state 61
+    T_DIV    shift, and go to state 62
 
     $default  reduce using rule 47 (expressao)
 
 
 State 82
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   48          | expressao T_MAIS expressao •
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   48          | expressao T_MENOS expressao •
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -1247,35 +1252,37 @@ State 82
 
 State 83
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   49          | expressao T_MENOS expressao •
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   49          | expressao T_MAIOR expressao •
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
+    T_MAIS   shift, and go to state 63
+    T_MENOS  shift, and go to state 64
 
     $default  reduce using rule 49 (expressao)
 
 
 State 84
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   50          | expressao T_MAIOR expressao •
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   50          | expressao T_MENOR expressao •
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -1287,37 +1294,16 @@ State 84
 
 State 85
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   51          | expressao T_MENOR expressao •
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
-
-    T_VEZES  shift, and go to state 61
-    T_DIV    shift, and go to state 62
-    T_MAIS   shift, and go to state 63
-    T_MENOS  shift, and go to state 64
-
-    $default  reduce using rule 51 (expressao)
-
-
-State 86
-
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   52          | expressao T_IGUAL expressao •
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   51          | expressao T_IGUAL expressao •
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -1326,21 +1312,45 @@ State 86
     T_MAIOR  shift, and go to state 65
     T_MENOR  shift, and go to state 66
 
+    $default  reduce using rule 51 (expressao)
+
+
+State 86
+
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   52          | expressao T_E expressao •
+   53          | expressao • T_OU expressao
+
+    T_VEZES  shift, and go to state 61
+    T_DIV    shift, and go to state 62
+    T_MAIS   shift, and go to state 63
+    T_MENOS  shift, and go to state 64
+    T_MAIOR  shift, and go to state 65
+    T_MENOR  shift, and go to state 66
+    T_IGUAL  shift, and go to state 67
+
     $default  reduce using rule 52 (expressao)
 
 
 State 87
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   53          | expressao T_E expressao •
-   54          | expressao • T_OU expressao
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
+   53          | expressao T_OU expressao •
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -1355,38 +1365,14 @@ State 87
 
 State 88
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
-   54          | expressao T_OU expressao •
-
-    T_VEZES  shift, and go to state 61
-    T_DIV    shift, and go to state 62
-    T_MAIS   shift, and go to state 63
-    T_MENOS  shift, and go to state 64
-    T_MAIOR  shift, and go to state 65
-    T_MENOR  shift, and go to state 66
-    T_IGUAL  shift, and go to state 67
-
-    $default  reduce using rule 54 (expressao)
-
-
-State 89
-
    38 repeticao: T_ENQTO $@6 expressao T_FACA • $@7 lista_comandos T_FIMENQTO
 
     $default  reduce using rule 37 ($@7)
 
-    $@7  go to state 98
+    $@7  go to state 97
 
 
-State 90
+State 89
 
    41 selecao: T_SE expressao T_ENTAO $@8 • lista_comandos T_SENAO $@9 lista_comandos T_FIMSE
 
@@ -1399,7 +1385,7 @@ State 90
 
     $default  reduce using rule 26 (lista_comandos)
 
-    lista_comandos  go to state 99
+    lista_comandos  go to state 98
     comando         go to state 32
     leitura         go to state 33
     escrita         go to state 34
@@ -1409,41 +1395,41 @@ State 90
     retorne         go to state 38
 
 
-State 91
+State 90
 
    14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros T_FECHA • $@4 variaveis $@5 T_INICIO lista_comandos T_FIMFN
 
     $default  reduce using rule 12 ($@4)
 
-    $@4  go to state 100
+    $@4  go to state 99
 
 
-State 92
+State 91
 
    17 parametros: parametros parametro •
 
     $default  reduce using rule 17 (parametros)
 
 
-State 93
+State 92
 
    19 parametro: tipo T_IDENTIF •
 
     $default  reduce using rule 19 (parametro)
 
 
-State 94
+State 93
 
-   46 expressao: expressao • T_VEZES expressao
-   47          | expressao • T_DIV expressao
-   48          | expressao • T_MAIS expressao
-   49          | expressao • T_MENOS expressao
-   50          | expressao • T_MAIOR expressao
-   51          | expressao • T_MENOR expressao
-   52          | expressao • T_IGUAL expressao
-   53          | expressao • T_E expressao
-   54          | expressao • T_OU expressao
-   68 argumento: expressao •
+   45 expressao: expressao • T_VEZES expressao
+   46          | expressao • T_DIV expressao
+   47          | expressao • T_MAIS expressao
+   48          | expressao • T_MENOS expressao
+   49          | expressao • T_MAIOR expressao
+   50          | expressao • T_MENOR expressao
+   51          | expressao • T_IGUAL expressao
+   52          | expressao • T_E expressao
+   53          | expressao • T_OU expressao
+   67 argumento: expressao •
 
     T_VEZES  shift, and go to state 61
     T_DIV    shift, and go to state 62
@@ -1455,20 +1441,20 @@ State 94
     T_E      shift, and go to state 68
     T_OU     shift, and go to state 69
 
-    $default  reduce using rule 68 (argumento)
+    $default  reduce using rule 67 (argumento)
+
+
+State 94
+
+   61 termo: T_FUNC $@11 T_ABRE lista_argumentos • T_FECHA
+
+    T_FECHA  shift, and go to state 100
 
 
 State 95
 
-   62 termo: T_FUNC $@12 T_ABRE lista_argumentos • T_FECHA
-
-    T_FECHA  shift, and go to state 101
-
-
-State 96
-
-   65 lista_argumentos: argumentos •
-   66 argumentos: argumentos • argumento
+   64 lista_argumentos: argumentos •
+   65 argumentos: argumentos • argumento
 
     T_IDENTIF  shift, and go to state 42
     T_V        shift, and go to state 43
@@ -1478,21 +1464,21 @@ State 96
     T_ABRE     shift, and go to state 47
     T_FUNC     shift, and go to state 48
 
-    $default  reduce using rule 65 (lista_argumentos)
+    $default  reduce using rule 64 (lista_argumentos)
 
-    expressao  go to state 94
+    expressao  go to state 93
     termo      go to state 50
-    argumento  go to state 102
+    argumento  go to state 101
+
+
+State 96
+
+   66 argumentos: argumento •
+
+    $default  reduce using rule 66 (argumentos)
 
 
 State 97
-
-   67 argumentos: argumento •
-
-    $default  reduce using rule 67 (argumentos)
-
-
-State 98
 
    38 repeticao: T_ENQTO $@6 expressao T_FACA $@7 • lista_comandos T_FIMENQTO
 
@@ -1505,7 +1491,7 @@ State 98
 
     $default  reduce using rule 26 (lista_comandos)
 
-    lista_comandos  go to state 103
+    lista_comandos  go to state 102
     comando         go to state 32
     leitura         go to state 33
     escrita         go to state 34
@@ -1515,14 +1501,14 @@ State 98
     retorne         go to state 38
 
 
-State 99
+State 98
 
    41 selecao: T_SE expressao T_ENTAO $@8 lista_comandos • T_SENAO $@9 lista_comandos T_FIMSE
 
-    T_SENAO  shift, and go to state 104
+    T_SENAO  shift, and go to state 103
 
 
-State 100
+State 99
 
    14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros T_FECHA $@4 • variaveis $@5 T_INICIO lista_comandos T_FIMFN
 
@@ -1531,58 +1517,58 @@ State 100
 
     $default  reduce using rule 5 (variaveis)
 
-    variaveis             go to state 105
+    variaveis             go to state 104
     declaracao_variaveis  go to state 10
     tipo                  go to state 11
 
 
+State 100
+
+   61 termo: T_FUNC $@11 T_ABRE lista_argumentos T_FECHA •
+
+    $default  reduce using rule 61 (termo)
+
+
 State 101
 
-   62 termo: T_FUNC $@12 T_ABRE lista_argumentos T_FECHA •
+   65 argumentos: argumentos argumento •
 
-    $default  reduce using rule 62 (termo)
+    $default  reduce using rule 65 (argumentos)
 
 
 State 102
 
-   66 argumentos: argumentos argumento •
+   38 repeticao: T_ENQTO $@6 expressao T_FACA $@7 lista_comandos • T_FIMENQTO
 
-    $default  reduce using rule 66 (argumentos)
+    T_FIMENQTO  shift, and go to state 105
 
 
 State 103
-
-   38 repeticao: T_ENQTO $@6 expressao T_FACA $@7 lista_comandos • T_FIMENQTO
-
-    T_FIMENQTO  shift, and go to state 106
-
-
-State 104
 
    41 selecao: T_SE expressao T_ENTAO $@8 lista_comandos T_SENAO • $@9 lista_comandos T_FIMSE
 
     $default  reduce using rule 40 ($@9)
 
-    $@9  go to state 107
+    $@9  go to state 106
 
 
-State 105
+State 104
 
    14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros T_FECHA $@4 variaveis • $@5 T_INICIO lista_comandos T_FIMFN
 
     $default  reduce using rule 13 ($@5)
 
-    $@5  go to state 108
+    $@5  go to state 107
 
 
-State 106
+State 105
 
    38 repeticao: T_ENQTO $@6 expressao T_FACA $@7 lista_comandos T_FIMENQTO •
 
     $default  reduce using rule 38 (repeticao)
 
 
-State 107
+State 106
 
    41 selecao: T_SE expressao T_ENTAO $@8 lista_comandos T_SENAO $@9 • lista_comandos T_FIMSE
 
@@ -1595,7 +1581,7 @@ State 107
 
     $default  reduce using rule 26 (lista_comandos)
 
-    lista_comandos  go to state 109
+    lista_comandos  go to state 108
     comando         go to state 32
     leitura         go to state 33
     escrita         go to state 34
@@ -1605,21 +1591,21 @@ State 107
     retorne         go to state 38
 
 
-State 108
+State 107
 
    14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros T_FECHA $@4 variaveis $@5 • T_INICIO lista_comandos T_FIMFN
 
-    T_INICIO  shift, and go to state 110
+    T_INICIO  shift, and go to state 109
 
 
-State 109
+State 108
 
    41 selecao: T_SE expressao T_ENTAO $@8 lista_comandos T_SENAO $@9 lista_comandos • T_FIMSE
 
-    T_FIMSE  shift, and go to state 111
+    T_FIMSE  shift, and go to state 110
 
 
-State 110
+State 109
 
    14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros T_FECHA $@4 variaveis $@5 T_INICIO • lista_comandos T_FIMFN
 
@@ -1632,7 +1618,7 @@ State 110
 
     $default  reduce using rule 26 (lista_comandos)
 
-    lista_comandos  go to state 112
+    lista_comandos  go to state 111
     comando         go to state 32
     leitura         go to state 33
     escrita         go to state 34
@@ -1642,21 +1628,21 @@ State 110
     retorne         go to state 38
 
 
-State 111
+State 110
 
    41 selecao: T_SE expressao T_ENTAO $@8 lista_comandos T_SENAO $@9 lista_comandos T_FIMSE •
 
     $default  reduce using rule 41 (selecao)
 
 
-State 112
+State 111
 
    14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros T_FECHA $@4 variaveis $@5 T_INICIO lista_comandos • T_FIMFN
 
-    T_FIMFN  shift, and go to state 113
+    T_FIMFN  shift, and go to state 112
 
 
-State 113
+State 112
 
    14 funcao: T_FN tipo T_FUNC $@3 T_ABRE lista_parametros T_FECHA $@4 variaveis $@5 T_INICIO lista_comandos T_FIMFN •
 
